@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cmath>
+#include <exception>
 #include <cstdio>
 #include <numeric>
 #include <random>
@@ -281,7 +282,7 @@ static void test_banker_properties() {
     CHECK(safe_states > 100 && unsafe_states > 100 && granted > 100 && denied > 100);  // the random states exercised both outcomes
 }
 
-int main() {
+static int run_all() {
     using namespace os;
     // --- Scheduling ---
     std::vector<Process> a = {{1, 0, 5, 0}, {2, 1, 3, 0}, {3, 2, 8, 0}, {4, 3, 6, 0}};
@@ -345,4 +346,13 @@ int main() {
 
     std::printf("%d checks, %d failures\n", checks, failures);
     return failures == 0 ? 0 : 1;
+}
+
+int main() {
+    try {
+        return run_all();
+    } catch (const std::exception& e) {  // a failing test must report itself, not crash with an uncaught exception
+        std::fprintf(stderr, "unexpected exception: %s\n", e.what());
+        return 2;
+    }
 }

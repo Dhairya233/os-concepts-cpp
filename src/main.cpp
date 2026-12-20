@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <exception>
 #include <string>
 #include <vector>
 
@@ -90,7 +91,7 @@ static void run_banker() {
     std::printf("  P0 requests (0 2 0): %s\n", os::request_resources(s, 0, {0, 2, 0}) ? "granted" : "DENIED, it would leave the system unsafe");
 }
 
-int main(int argc, char** argv) {
+static int run(int argc, char** argv) {
     const char* what = argc > 1 ? argv[1] : "all";
     if (!std::strcmp(what, "gantt")) {
         run_gantt();
@@ -111,4 +112,13 @@ int main(int argc, char** argv) {
         return 2;
     }
     return 0;
+}
+
+int main(int argc, char** argv) {
+    try {
+        return run(argc, argv);
+    } catch (const std::exception& e) {  // bad input must end with a message, not an uncaught exception
+        std::fprintf(stderr, "error: %s\n", e.what());
+        return 1;
+    }
 }

@@ -167,7 +167,7 @@ tests/test_all.cpp
 scripts/record_demo.py   regenerates docs/demo.svg from the real program
 docs/demo.svg
 Makefile                 test, run, smoke, sanitize, analyze, check
-.github/                 CI (GCC and Clang), CodeQL, Dependabot
+.github/                 CI (GCC and Clang), CodeQL
 ```
 
 ## Concepts
